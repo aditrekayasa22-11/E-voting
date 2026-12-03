@@ -1,0 +1,18 @@
+# E-Voting Security Rules
+
+# Prevent direct access to sensitive files
+<FilesMatch "(koneksi\.php|evoting_db\.sql|\.git)">
+    Require all denied
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# PHP settings
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag expose_php Off
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 0
+    php_value session.use_strict_mode 1
+</IfModule>
